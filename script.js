@@ -12,7 +12,7 @@ const subtitle = document.querySelector(".subtitle");
 const QACS = {
   name: "Merry Christmas QACS team!",
   audio: "qacs.wav",
-  cover: "qacs.jpg",
+  cover: "qacs.png",
   subtitle: "A little Christmas gift for the entire QACS team. Wishing everyone a joyful Christmas and a wonderful New Year!"
 };
 

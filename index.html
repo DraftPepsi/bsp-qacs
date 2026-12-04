@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merry Christmas QACS team!</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(ellipse at top, #123D70, #071B3B 75%);
+      color: #FFF8E7;
+    }
+
+    .player {
+      width: 100%;
+      max-width: 360px;
+      padding: 24px;
+      background: #071B3B;
+      border-radius: 24px;
+      border: 1px solid #D9B76A;
+      box-shadow: 0 12px 45px rgba(0, 0, 0, 0.35);
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      background: #123D70;
+      border: 1px solid #D9B76A;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 600;
+      color: #D9B76A;
+      text-align: center;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      color: #FFF8E7;
+      font-size: 14px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .timeline {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      color: #FFF8E7;
+      font-size: 12px;
+    }
+
+    #progress {
+      display: block;
+      width: 100%;
+      accent-color: #D9B76A;
+      cursor: pointer;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    /* Play / Stop Button */
+    #playButton {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 64px;
+      height: 64px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: #D9B76A;
+      cursor: pointer;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Play Icon */
+    #playButton::before {
+    content: "";
+    display: block;
+    width: 0;
+    height: 0;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    border-left: 19px solid #071B3B;
+    margin-left: 4px;
+  }
+
+    /* Stop Icon */
+    #playButton.is-playing::before {
+      width: 18px;
+      height: 18px;
+      border: none;
+      background: #071B3B;
+      margin-left: 0;
+    }
+
+    #playButton:hover {
+      background: #FFF8E7;
+    }
+
+    #playButton:active {
+      transform: scale(0.96);
+    }
+
+    #playButton:focus-visible {
+      outline: 3px solid #D9B76A;
+      outline-offset: 4px;
+    }
+
+    #playButton:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #status {
+      margin: 16px 0 0;
+      text-align: center;
+      color: #FFF8E7;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .eyebrow {
+      text-align: center;
+      color: #D9B76A;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin: 0 0 18px;
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(circle, #FFF8E7 1px, transparent 2px),
+                        radial-gradient(circle, #D9B76A 1px, transparent 2px);
+      background-size: 83px 97px, 137px 151px;
+      opacity: .35;
+      animation: snowfall 18s linear infinite;
+    }
+
+    @keyframes snowfall {
+      from { background-position: 0 0, 30px 0; }
+      to { background-position: 0 194px, 30px 302px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snow { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <main class="player">
+    <p class="eyebrow">✦ QACS · CHRISTMAS 2026 ✦</p>
+
+    <img
+      id="cover"
+      class="cover"
+      src="covers/qacs.jpg"
+      alt="Audio cover"
+    >
+
+    <h1 id="personName">Merry Christmas QACS team!</h1>
+
+    <p class="subtitle">A little Christmas gift for the entire QACS team.</p>
+
+    <audio id="audio" preload="metadata"></audio>
+
+    <div class="timeline">
+      <span id="currentTime">0:00</span>
+      <span id="duration">0:00</span>
+    </div>
+
+    <input
+      id="progress"
+      type="range"
+      min="0"
+      max="100"
+      value="0"
+      step="0.1"
+      aria-label="Audio progress"
+      disabled
+    >
+
+    <div class="controls">
+      <button
+        id="playButton"
+        type="button"
+        aria-label="Play audio"
+        disabled
+      ></button>
+    </div>
+
+    <p id="status" role="status" aria-live="polite">
+      Loading audio message...
+    </p>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
